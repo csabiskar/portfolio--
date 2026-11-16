@@ -1,23 +1,18 @@
 import {
   ArrowRight,
-  Bot,
-  Compass,
-  Layers,
-  LineChart,
-  Sparkles,
-  Wand2,
+  BookOpen,
+  ExternalLink,
+  Globe,
+  GraduationCap,
+  LayoutDashboard,
+  ShoppingCart,
+  Store,
 } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
-
-/**
- * Project imagery below is mockup-only. All visuals are sourced from
- * Dribbble and credit belongs to the original creators on dribbble.com.
- * Replace these with your own work before shipping.
- */
 
 type Project = {
   id: string;
@@ -29,89 +24,92 @@ type Project = {
   imageRatio: number;
   image: string;
   imageAlt: string;
+  link?: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    id: "loom",
-    icon: Sparkles,
-    iconLabel: "LOOM",
-    title:
-      "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+    id: "foact",
+    icon: Globe,
+    iconLabel: "Foact",
+    title: "Foact – Modern Web Application",
     description:
-      "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
-    meta: "Design Engineer, 2024",
-    imageRatio: 752 / 497,
-    image:
-      "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Loom AI writing companion mockup",
-  },
-  {
-    id: "atlas",
-    icon: Compass,
-    iconLabel: "Atlas Studio",
-    title: "A two week brand and product sprint for a creative studio.",
-    description:
-      "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
-    meta: "Product & Brand Designer, 2025",
+      "Engineered an enterprise web platform utilizing Angular's reactive architecture and component modularity, styled with Tailwind CSS for high-performance responsive UI, and integrated with Google Apps Script cloud automation for seamless data workflows.",
+    meta: "Full-Stack Developer • Angular, Google Apps Script, Tailwind CSS",
     imageRatio: 1024 / 768,
     image:
-      "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Atlas Studio brand and product sprint mockup",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Foact Angular and Google Apps Script Web Platform",
+    link: "https://foact.com",
   },
   {
-    id: "rhythm",
-    icon: LineChart,
-    iconLabel: "Rhythm",
-    title: "Calm analytics for indie founders.",
+    id: "thangamm-boutique",
+    icon: Store,
+    iconLabel: "Thangamm Boutique",
+    title: "Thangamm Boutique – Fashion E-Commerce Platform",
     description:
-      "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
-    meta: "Founder & Designer, 2024",
+      "Full-stack e-commerce boutique platform built with Next.js and Node.js/Express, powered by MongoDB for dynamic product management, cart, and secure checkout. Fully deployed to production with responsive design and fast cloud delivery.",
+    meta: "Full-Stack Developer • Next.js, Node.js, Express.js, MongoDB, Cloud Deployment",
     imageRatio: 1024 / 768,
     image:
-      "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
-    imageAlt: "Rhythm calm analytics mockup",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Thangamm Boutique Fashion E-Commerce Platform",
+    link: "https://thangammboutique.com/",
   },
   {
-    id: "groove",
-    icon: Wand2,
-    iconLabel: "Groove",
-    title:
-      "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
+    id: "vdonaturals",
+    icon: ShoppingCart,
+    iconLabel: "VdoNaturals",
+    title: "VdoNaturals – Microservices E-Commerce Platform",
     description:
-      "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
-    meta: "Lead Designer, 2023",
+      "Architected a scalable microservices-based platform with decoupled authentication, inventory, and order services unified via a centralized admin dashboard. Built complete catalog, cart, wishlist, and secure checkout with lazy loading and code splitting.",
+    meta: "Full-Stack Developer • Next.js, Node.js, Microservices, MongoDB",
     imageRatio: 1024 / 768,
     image:
-      "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
-    imageAlt: "Groove music school booking flow mockup",
+      "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "VdoNaturals Microservices E-Commerce Platform",
+    link: "https://vdonaturalss.com/",
   },
   {
-    id: "fieldnote",
-    icon: Layers,
-    iconLabel: "Fieldnote",
-    title:
-      "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
+    id: "students-choice-global",
+    icon: GraduationCap,
+    iconLabel: "Students Choice Global",
+    title: "Students Choice Global – Education Consultancy Platform",
     description:
-      "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
-    meta: "Design Engineer, 2024",
+      "Engineered an SEO-friendly platform leveraging Next.js SSR and SSG for fast page loads and search visibility. Developed accessible UI components, streamlined lead-management workflows, and a comprehensive admin control panel.",
+    meta: "Full-Stack Developer • Next.js, React.js, SSR/SSG, Tailwind CSS",
     imageRatio: 1024 / 768,
     image:
-      "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
-    imageAlt: "Fieldnote pocket sized research tool mockup",
+      "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Students Choice Global Education Consultancy platform",
+    link: "https://www.studentschoiceglobal.com/",
   },
   {
-    id: "talkback",
-    icon: Bot,
-    iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    id: "skillryt",
+    icon: BookOpen,
+    iconLabel: "Skillryt",
+    title: "Skillryt – Learning Management & Career Skilling Platform",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
+      "Built a secure role-based learning management and professional training platform for KGiSL Group featuring structured course delivery, interactive assessments, progress tracking, downloadable learning resources, and dedicated learner/admin portals.",
+    meta: "Full-Stack Developer • MERN Stack, RBAC, RESTful APIs, JWT",
     imageRatio: 1024 / 768,
     image:
-      "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "Skillryt Learning Management and Career Skilling platform",
+    link: "https://skillryt.com/",
+  },
+  {
+    id: "kyrodeck",
+    icon: LayoutDashboard,
+    iconLabel: "KyroDeck",
+    title: "KyroDeck – CRM & Business Management System",
+    description:
+      "Built complete operational modules for leads, quotations, work orders, invoices, and inventory with end-to-end billing workflows. Created a real-time analytics dashboard tracking lead conversion, revenue, collections, and invoice lifecycles.",
+    meta: "Full-Stack Developer • React.js, Node.js, Express.js, MongoDB",
+    imageRatio: 1024 / 768,
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "KyroDeck CRM and Business Management System",
   },
 ];
 
@@ -132,11 +130,10 @@ export function Projects({
         {withHeadline ? (
           <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-10 text-center sm:pt-20 sm:pb-14">
             <h2 className="font-serif text-[2.5rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
-              My projects
+              Featured Projects
             </h2>
-            <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the
-              work I&rsquo;m proud to have shipped.
+            <p className="max-w-[34ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
+              Production-ready platforms, microservices architectures, and full-stack systems I&rsquo;ve built and deployed.
             </p>
           </FadeIn>
         ) : null}
@@ -147,7 +144,7 @@ export function Projects({
           ))}
         </div>
 
-        {viewMoreVisible ? (
+        {viewMoreVisible && PROJECTS.length > 4 ? (
           <div className="mt-12 flex justify-center sm:mt-16">
             <Link
               href="/projects"
@@ -174,40 +171,89 @@ function ProjectCard({
   index: number;
 }): ReactNode {
   const Icon = project.icon;
+  const domain = project.link
+    ? project.link.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : null;
+
   return (
     <FadeIn
       delay={Math.min(index * 0.06, 0.3)}
       className="mb-6 break-inside-avoid md:mb-7"
     >
-      <article className="project-card flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-        <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-medium tracking-tight text-foreground">
-            {project.iconLabel}
-          </span>
+      <article className="project-card flex flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
+        <header className="flex items-center justify-between gap-2.5 px-1 pt-2">
+          <div className="flex items-center gap-2.5">
+            <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
+              <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+            </span>
+            <span className="text-sm font-medium tracking-tight text-foreground">
+              {project.iconLabel}
+            </span>
+          </div>
+
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit ${project.iconLabel} (${domain})`}
+              className="focus-ring border-foreground/10 hover:border-foreground/20 hover:bg-foreground/5 inline-flex items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1 text-[12px] font-medium text-foreground/80 transition-colors"
+            >
+              <span>{domain}</span>
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          )}
         </header>
 
         <div
           className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
           style={{ aspectRatio: project.imageRatio }}
         >
-          <div className="project-card__image-inner">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover"
-              priority={index < 2}
-            />
-          </div>
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={-1}
+              className="project-card__image-inner block h-full w-full"
+            >
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+                priority={index < 2}
+              />
+            </a>
+          ) : (
+            <div className="project-card__image-inner">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+                className="object-cover"
+                priority={index < 2}
+              />
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-2.5 px-1 pb-1">
           <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-            {project.title}
+            {project.link ? (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline inline-flex items-center gap-1.5"
+              >
+                <span>{project.title}</span>
+              </a>
+            ) : (
+              project.title
+            )}
           </h3>
           <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
             {project.description}

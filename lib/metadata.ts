@@ -1,25 +1,36 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "Portfolio",
+  name: "Abiskar Riyas S",
   description:
-    "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
-  url: "https://example.com",
+    "Full-Stack Developer (MERN / Next.js) with 2+ years of experience building scalable web applications, secure RESTful APIs, and cloud-deployed platforms.",
+  url: "https://abiskarriyas.vercel.app",
   ogImage: "/og-image.png",
-  creator: "@yourhandle",
+  creator: "@csabiskar",
   authors: [
     {
-      name: "Your Name",
-      url: "https://example.com",
+      name: "Abiskar Riyas S",
+      url: "https://abiskarriyas.vercel.app",
     },
   ],
   keywords: [
-    "portfolio",
-    "personal site",
-    "Next.js",
-    "React",
-    "Tailwind CSS",
+    "Abiskar Riyas",
+    "Abiskar Riyas S",
+    "Full-Stack Developer",
+    "MERN Stack",
+    "Next.js Developer",
+    "React Developer",
+    "Angular Developer",
+    "Google Apps Script",
+    "Foact",
+    "Thangamm Boutique",
+    "Skillryt",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
     "TypeScript",
+    "Tailwind CSS",
+    "Portfolio",
   ],
 } as const;
 

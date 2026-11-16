@@ -5,23 +5,28 @@ type Entry = {
   degree: string;
   period: string;
   slug?: string;
+  brand?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
-    period: "2013 – 2017",
+    school: "Bharathiar University",
+    degree: "M.Sc. Computer Science (Distance Education)",
+    period: "Sep 2024 – Present",
+    brand: "#1E3A8A",
   },
   {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
-    period: "2018",
+    school: "Nehru Arts and Science College",
+    degree: "B.Sc. Computer Science",
+    period: "Jul 2020 – May 2023",
+    brand: "#047857",
   },
   {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
-    period: "2022",
+    school: "Meta",
+    degree: "Meta Front-End Developer Professional Certificate",
+    period: "Professional Certification",
+    slug: "meta",
+    brand: "#0081FB",
   },
 ];
 
@@ -31,22 +36,22 @@ export function Education(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        Education
+        Education & Certifications
       </h3>
       <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border p-2 sm:p-4">
         <ul className="flex flex-col gap-2">
           {ENTRIES.map((entry) => (
             <li
               key={`${entry.school}-${entry.period}`}
-              className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
+              className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2.5 sm:p-3"
               style={{ minHeight: ROW_HEIGHT }}
             >
               <SchoolLogo entry={entry} />
               <div className="flex min-w-0 flex-col">
-                <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
+                <span className="text-foreground text-[16px] font-semibold tracking-tight sm:text-[17px]">
                   {entry.school}
                 </span>
-                <span className="text-foreground/65 mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
+                <span className="text-foreground/65 mt-0.5 text-[13.5px] tracking-tight sm:text-[14.5px]">
                   {entry.degree}
                   <span className="text-foreground/30 mx-2">•</span>
                   <span className="text-foreground/55">{entry.period}</span>
@@ -61,10 +66,16 @@ export function Education(): ReactNode {
 }
 
 function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
-  const initials = entry.school.charAt(0);
+  const initials = entry.school
+    .split(" ")
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("");
+
   return (
     <span
-      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
+      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border bg-white dark:bg-neutral-900"
       aria-hidden="true"
       style={{ borderRadius: 14 }}
     >
@@ -78,7 +89,10 @@ function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
           draggable={false}
         />
       ) : (
-        <span className="text-foreground/60 text-[18px] font-semibold tracking-tight">
+        <span
+          className="text-[15px] font-bold tracking-tight"
+          style={{ color: entry.brand || "currentColor" }}
+        >
           {initials}
         </span>
       )}

@@ -1,6 +1,6 @@
-# Portfolio Template
+# portfolio--
 
-A Next.js 16+ personal portfolio template built around a signature WebGL flow shader, a magnetic morphing portrait, Lenis smooth scroll, and a calm black-and-white design system. Designed for individual designers and engineers who want a brand-ready scaffold with a distinctive look on day one.
+Personal portfolio of **Abiskar Riyas S** — Full-Stack Developer (MERN / Next.js / Angular).
 
 ## Features
 

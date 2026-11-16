@@ -1,34 +1,113 @@
 import type { ReactNode } from "react";
 
-const SKILLS = [
-  "UI/UX Design",
-  "Design Systems",
-  "Prototyping & Motion",
-  "Frontend Development",
-  "TypeScript & React",
-  "Interaction Design",
-  "Performance Tuning",
-  "Accessibility",
-  "Visual Identity",
+type SkillCategory = {
+  title: string;
+  skills: string[];
+};
+
+const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: "Frontend Development",
+    skills: [
+      "Angular",
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Context API",
+      "Responsive Web Design",
+      "HTML5 & CSS3",
+    ],
+  },
+  {
+    title: "Backend & Cloud Services",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "Google Apps Script",
+      "RESTful APIs",
+      "Microservices Architecture",
+      "JWT Authentication",
+      "Role-Based Access Control (RBAC)",
+      "Third-Party Integrations",
+    ],
+  },
+  {
+    title: "Databases",
+    skills: [
+      "MongoDB",
+      "Mongoose",
+      "MySQL",
+      "Aggregation Pipelines",
+      "Database Indexing",
+      "SQL Queries",
+    ],
+  },
+  {
+    title: "DevOps & Cloud",
+    skills: [
+      "Docker",
+      "AWS",
+      "CI/CD Pipelines",
+      "Git & GitHub",
+      "Vercel",
+      "Render",
+      "Netlify",
+      "Postman",
+      "Cloudinary",
+    ],
+  },
+  {
+    title: "Practices & Testing",
+    skills: [
+      "Performance Optimization",
+      "SEO (SSR/SSG)",
+      "Unit Testing (Jest)",
+      "Cross-Browser Compatibility",
+      "Web Accessibility (a11y)",
+      "Code Reviews & Debugging",
+    ],
+  },
+  {
+    title: "AI Tools",
+    skills: [
+      "Cursor",
+      "GitHub Copilot",
+      "ChatGPT",
+      "Claude",
+      "Gemini",
+      "Perplexity",
+      "v0",
+    ],
+  },
 ];
 
 export function Skills(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
-        What I do
+        Technical Skills
       </h3>
-      <div className="rounded-4xl border border-foreground/5 bg-foreground/2 p-2 sm:p-4 dark:bg-foreground/5">
-        <div className="flex flex-wrap gap-3">
-          {SKILLS.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-full border border-foreground/8 bg-background px-4 py-2 text-[14px] tracking-tight text-foreground/85 sm:text-[15px]"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
+      <div className="flex flex-col gap-5 rounded-4xl border border-foreground/5 bg-foreground/2 p-4 sm:p-6 dark:bg-foreground/5">
+        {SKILL_CATEGORIES.map((category) => (
+          <div key={category.title} className="flex flex-col gap-2.5">
+            <h4 className="text-[12px] font-semibold uppercase tracking-wider text-foreground/55">
+              {category.title}
+            </h4>
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
+              {category.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-full border border-foreground/8 bg-background px-3.5 py-1.5 text-[13px] font-medium tracking-tight text-foreground/80 sm:text-[14px]"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
   title: "About",
-  description: "About me, background, and how to get in touch.",
+  description: "About Abiskar Riyas S, full-stack experience, technical skills, and background.",
   path: "/about",
 });
 
@@ -26,17 +26,17 @@ export default function AboutPage(): ReactNode {
         <FadeIn delay={0.5}>
           <div className="rounded-4xl border border-foreground/5 bg-foreground/1.5 p-8 sm:p-12 dark:bg-foreground/3">
             <h1 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
-              Hello! I&rsquo;m <span className="border-b border-foreground/30 pb-0.5">Josh Mercer</span>.
+              Hello! I&rsquo;m <span className="border-b border-foreground/30 pb-0.5">Abiskar Riyas S</span>.
             </h1>
             <div className="mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight text-foreground/75 sm:text-[18px]">
               <p>
-                A <strong className="font-semibold text-foreground">product designer and frontend engineer</strong> passionate about building intuitive, human-centered digital experiences. With a background in <strong className="font-semibold text-foreground">visual craft</strong> and <strong className="font-semibold text-foreground">interaction design</strong>, I bring a unique blend of design thinking and technical execution to every project.
+                A <strong className="font-semibold text-foreground">Full-Stack Developer (MERN / Next.js / Angular)</strong> with 2+ years of hands-on experience building and deploying scalable web applications. Based in <strong className="font-semibold text-foreground">Coimbatore, Tamil Nadu, India</strong>, I focus on delivering robust, production-ready enterprise systems, e-commerce, CRM, and cloud platforms.
               </p>
               <p>
-                My journey into design began when I realized how often good user experience was missing from powerful tools. That led me to embrace <strong className="font-semibold text-foreground">user-centered design</strong> as both a mindset and a craft, one that balances clarity, creativity, and functionality.
+                My work spans designing secure <strong className="font-semibold text-foreground">RESTful APIs and Google Apps Script workflows</strong>, implementing robust <strong className="font-semibold text-foreground">JWT authentication & role-based access control (RBAC)</strong>, and engineering microservices architectures. On the frontend, I craft accessible, responsive interfaces using <strong className="font-semibold text-foreground">Angular, React, and Next.js (SSR/SSG)</strong> styled with Tailwind CSS, with laser focus on performance, SEO, and reactive state management.
               </p>
               <p>
-                Currently leading design at small product teams shipping software for <strong className="font-semibold text-foreground">creative professionals</strong>, I&rsquo;m always looking for opportunities to <strong className="font-semibold text-foreground">shape thoughtful interfaces and build scalable design systems</strong>.
+                As an Associate Developer at <strong className="font-semibold text-foreground">KGiSL (Micro College)</strong>, I collaborate on scalable full-stack features, optimize MongoDB queries and aggregation pipelines, and ship production applications with automated CI/CD pipelines, Docker, and modern AI development tooling.
               </p>
             </div>
           </div>

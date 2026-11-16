@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import Image from "next/image";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
 
 import { DottedPattern } from "@/components/ui/dotted-pattern";
@@ -8,15 +9,47 @@ import { DottedPattern } from "@/components/ui/dotted-pattern";
 type Polaroid = {
   id: string;
   rotate: number;
+  image?: string;
+  alt?: string;
 };
 
 const PHOTOS: Polaroid[] = [
-  { id: "a", rotate: -8 },
-  { id: "b", rotate: 6 },
-  { id: "c", rotate: -4 },
-  { id: "d", rotate: 7 },
-  { id: "e", rotate: -6 },
-  { id: "f", rotate: 5 },
+  {
+    id: "a",
+    rotate: -8,
+    image: "/abiskar.jpg",
+    alt: "Abiskar coding at developer workstation",
+  },
+  {
+    id: "b",
+    rotate: 6,
+    image: "/polaroid_setup.jpg",
+    alt: "Dual monitor workspace setup",
+  },
+  {
+    id: "c",
+    rotate: -4,
+    image: "/polaroid_coffee.jpg",
+    alt: "Laptop coding session and architecture notebook",
+  },
+  {
+    id: "d",
+    rotate: 7,
+    image: "/abiskar_wave.jpg",
+    alt: "Abiskar waving friendly greeting",
+  },
+  {
+    id: "e",
+    rotate: -6,
+    image: "/polaroid_night.jpg",
+    alt: "Late night coding session overlooking city",
+  },
+  {
+    id: "f",
+    rotate: 5,
+    image: "/polaroid_books.jpg",
+    alt: "Tech bookshelf with programming books",
+  },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -72,9 +105,22 @@ function PolaroidCard({
         y: ty,
         rotate: photo.rotate,
       }}
-      className="relative aspect-[3/4] w-[clamp(6rem,11vw,9rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 dark:border-white/15 dark:bg-neutral-900"
+      className="relative aspect-[3/4] w-[clamp(6rem,11vw,9rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 shadow-md dark:border-white/15 dark:bg-neutral-900"
     >
-      <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      {photo.image ? (
+        <div className="relative h-full w-full overflow-hidden rounded-xl">
+          <Image
+            src={photo.image}
+            alt={photo.alt ?? "Polaroid snapshot"}
+            fill
+            sizes="(min-width: 640px) 144px, 96px"
+            className="object-cover"
+            priority={index < 3}
+          />
+        </div>
+      ) : (
+        <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      )}
     </motion.div>
   );
 }

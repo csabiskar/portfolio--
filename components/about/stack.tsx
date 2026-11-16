@@ -12,22 +12,21 @@ type Chip = {
 };
 
 const CHIPS: Chip[] = [
-  {
-    label: "Figma",
-    slug: "figma",
-    bg: "#1f1f1f",
-    fg: "#ffffff",
-    iconUrl: "https://svgl.app/library/figma.svg",
-  },
-  { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
-  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
-  { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
-  { label: "shadcn/ui", slug: "shadcnui", bg: "#5b54ff", fg: "#ffffff" },
-  { label: "Cursor", slug: "cursor", bg: "#111111", fg: "#ffffff" },
-  { label: "GSAP", slug: "gsap", bg: "#0AE448", fg: "#0a0a0a" },
+  { label: "Angular", slug: "angular", bg: "#DD0031", fg: "#ffffff" },
+  { label: "React", slug: "react", bg: "#149ECA", fg: "#ffffff" },
+  { label: "Next.js", slug: "nextdotjs", bg: "#0a0a0a", fg: "#ffffff" },
+  { label: "Node.js", slug: "nodedotjs", bg: "#5FA04E", fg: "#ffffff" },
+  { label: "Express", slug: "express", bg: "#222222", fg: "#ffffff" },
+  { label: "MongoDB", slug: "mongodb", bg: "#47A248", fg: "#ffffff" },
+  { label: "TypeScript", slug: "typescript", bg: "#3178C6", fg: "#ffffff" },
+  { label: "Tailwind CSS", slug: "tailwindcss", bg: "#06B6D4", fg: "#ffffff" },
+  { label: "Apps Script", slug: "google", bg: "#1A73E8", fg: "#ffffff" },
+  { label: "Docker", slug: "docker", bg: "#2496ED", fg: "#ffffff" },
+  { label: "AWS", slug: "amazonwebservices", bg: "#232F3E", fg: "#FF9900" },
   { label: "GitHub", slug: "github", bg: "#181717", fg: "#ffffff" },
   { label: "Vercel", slug: "vercel", bg: "#0a0a0a", fg: "#ffffff" },
-  { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },
+  { label: "Postman", slug: "postman", bg: "#FF6C37", fg: "#ffffff" },
+  { label: "Cursor", slug: "cursor", bg: "#111111", fg: "#ffffff" },
 ];
 
 const CHIP_RADIUS = 14;

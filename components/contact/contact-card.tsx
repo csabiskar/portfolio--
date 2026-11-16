@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -32,37 +32,39 @@ export function ContactCard(): ReactNode {
                 <h2 className="font-serif text-[2.25rem] font-medium leading-[1.05] tracking-tight text-foreground sm:text-[2.75rem] lg:text-[3.25rem]">
                   Let&rsquo;s connect
                 </h2>
-                <p className="max-w-[29ch] text-[18px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[22px] mb-6">
-                  I&rsquo;m always open to discussing new projects, creative
-                  ideas, or opportunities to be part of your visions. Just reach out!
+                <p className="max-w-[32ch] text-[18px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[21px] mb-6">
+                  I&rsquo;m always open to discussing new opportunities, full-stack web applications, or scalable projects. Reach out anytime!
                 </p>
                 <ContactCardCtas />
               </div>
 
               <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
-                <div className="flex items-center gap-3 opacity-75">
+                <div className="flex items-center justify-center gap-3 opacity-85">
                   <SocialIcon
-                    href="mailto:hello@example.com"
+                    href="mailto:csabiskar@gmail.com"
                     label="Email"
                     lucideIcon={Mail}
                   />
                   <SocialIcon
-                    href="https://www.linkedin.com"
-                    label="LinkedIn"
-                    imageSrc="/linkedin.svg"
+                    href="https://github.com/csabiskar"
+                    label="GitHub"
+                    lucideIcon={Github}
                   />
                   <SocialIcon
-                    href="https://x.com"
-                    label="X"
-                    imageSrc="/x.svg"
+                    href="https://linkedin.com/in/abiskar-riyas-s"
+                    label="LinkedIn"
+                    lucideIcon={Linkedin}
                   />
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">
-                  <p className="text-[13px] tracking-tight text-foreground/70">
-                    2026 &copy; Built with Next.js
+                  <p className="text-[13px] font-medium tracking-tight text-foreground/75">
+                    Abiskar Riyas S
                   </p>
-                  <p className="text-[12px] tracking-tight text-foreground/45">
-                    By React Bits Pro
+                  <p className="text-[12px] tracking-tight text-foreground/55">
+                    Full-Stack Developer (MERN / Next.js)
+                  </p>
+                  <p className="text-[11px] tracking-tight text-foreground/45">
+                    Coimbatore, Tamil Nadu, India • +91 6382984955
                   </p>
                 </div>
               </div>

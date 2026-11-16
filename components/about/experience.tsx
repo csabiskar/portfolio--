@@ -1,196 +1,109 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { MapPin } from "lucide-react";
+import type { ReactNode } from "react";
 
 type Entry = {
   company: string;
   role: string;
   period: string;
+  location?: string;
   slug?: string;
   brand?: string;
+  highlights?: string[];
 };
 
 const ENTRIES: Entry[] = [
   {
-    company: "Linear",
-    role: "Senior Design Engineer",
-    period: "Mar 2024 – Present",
-    slug: "linear",
-    brand: "#5E6AD2",
-  },
-  {
-    company: "Vercel",
-    role: "Product Designer",
-    period: "Aug 2022 – Feb 2024",
-    slug: "vercel",
-    brand: "#0a0a0a",
-  },
-  {
-    company: "Stripe",
-    role: "Design Engineer",
-    period: "Jun 2021 – Jul 2022",
-    slug: "stripe",
-    brand: "#635BFF",
-  },
-  {
-    company: "Figma",
-    role: "UI Engineer",
-    period: "Sep 2019 – May 2021",
-    slug: "figma",
-    brand: "#A259FF",
-  },
-  {
-    company: "Notion",
-    role: "Product Designer",
-    period: "Jan 2018 – Aug 2019",
-    slug: "notion",
-    brand: "#111111",
-  },
-  {
-    company: "Airbnb",
-    role: "Design Intern",
-    period: "May 2017 – Dec 2017",
-    slug: "airbnb",
-    brand: "#FF5A5F",
-  },
-  {
-    company: "Freelance",
-    role: "Designer & Developer",
-    period: "2015 – 2017",
-    brand: "#0AE448",
+    company: "KGiSL (Micro College)",
+    role: "Associate Developer",
+    period: "Mar 2024 – Apr 2026",
+    location: "Coimbatore, Tamil Nadu, India",
+    brand: "#1B365D",
+    highlights: [
+      "Developed and maintained scalable full-stack web applications using React.js, Next.js, Node.js, Express.js, and MongoDB.",
+      "Designed and integrated RESTful and third-party APIs with JWT authentication, data validation, and centralized error handling.",
+      "Built responsive, accessible, and cross-browser compatible interfaces with React.js and Tailwind CSS.",
+      "Improved performance through lazy loading, code splitting, caching, and optimized MongoDB queries and indexes.",
+      "Wrote unit tests with Jest to improve code reliability. Deployed production applications on Vercel and Render using Git-based CI/CD workflows.",
+      "Collaborated on feature development, code reviews, and bug fixing; leveraged AI tools (ChatGPT, Claude, GitHub Copilot, Cursor) to accelerate development and debugging.",
+    ],
   },
 ];
 
-const COLLAPSED_COUNT = 2.5;
-const ROW_HEIGHT = 64;
-const ROW_GAP = 8;
-
 export function Experience(): ReactNode {
-  const [open, setOpen] = useState(false);
-  const collapsedHeight =
-    Math.floor(COLLAPSED_COUNT) * ROW_HEIGHT +
-    Math.floor(COLLAPSED_COUNT) * ROW_GAP +
-    (COLLAPSED_COUNT % 1) * ROW_HEIGHT;
-  const hiddenCount = ENTRIES.length - Math.floor(COLLAPSED_COUNT);
-
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-        Experience
+        Work Experience
       </h3>
-      <div
-        className={`border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative overflow-hidden rounded-4xl border px-2 pt-2 sm:px-4 sm:pt-4 ${
-          open ? "pb-2 sm:pb-4" : "pb-0"
-        }`}
-      >
-        <motion.div
-          className="relative"
-          initial={false}
-          animate={{
-            height: open ? "auto" : collapsedHeight,
-          }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          style={{ overflow: "hidden" }}
-        >
-          <ul className="flex flex-col gap-2">
-            {ENTRIES.map((entry) => (
-              <li
-                key={`${entry.company}-${entry.period}`}
-                className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
-                style={{ minHeight: ROW_HEIGHT }}
-              >
-                <CompanyLogo entry={entry} />
-                <div className="flex min-w-0 flex-col">
-                  <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
-                    {entry.company}
-                  </span>
-                  <span className="text-foreground/65 mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
-                    {entry.role}
-                    <span className="text-foreground/30 mx-2">•</span>
-                    <span className="text-foreground/55">{entry.period}</span>
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        <AnimatePresence>
-          {!open && (
-            <motion.div
-              key="fade"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0"
-              style={{
-                height: ROW_HEIGHT,
-                backdropFilter: "blur(10px)",
-                WebkitBackdropFilter: "blur(10px)",
-                maskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 80%)",
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 80%)",
-              }}
-            />
-          )}
-        </AnimatePresence>
-
-        {hiddenCount > 0 && (
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            className={`focus-ring text-foreground flex w-full cursor-pointer items-center justify-center gap-1.5 bg-transparent text-[15px] font-medium tracking-tight ${
-              open
-                ? "relative mt-4"
-                : "absolute inset-x-0 bottom-0 z-10 py-3 sm:py-4"
-            }`}
-          >
-            {open ? "Show less" : `Show ${hiddenCount} more`}
-            <motion.span
-              animate={{ rotate: open ? 180 : 0 }}
-              transition={{ duration: 0.25 }}
-              className="inline-flex"
+      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border p-2 sm:p-4">
+        <ul className="flex flex-col gap-3">
+          {ENTRIES.map((entry) => (
+            <li
+              key={`${entry.company}-${entry.period}`}
+              className="bg-background border-foreground/5 flex flex-col gap-4 rounded-3xl border p-4 sm:p-5"
             >
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
-            </motion.span>
-          </button>
-        )}
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <CompanyLogo entry={entry} />
+                  <div className="flex min-w-0 flex-col">
+                    <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
+                      {entry.company}
+                    </span>
+                    <span className="text-foreground/75 mt-0.5 text-[14px] font-medium tracking-tight sm:text-[15px]">
+                      {entry.role}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end text-right">
+                  <span className="text-foreground/60 text-[13px] font-medium tracking-tight sm:text-[14px]">
+                    {entry.period}
+                  </span>
+                  {entry.location && (
+                    <span className="text-foreground/45 mt-0.5 inline-flex items-center gap-1 text-[12px] tracking-tight">
+                      <MapPin className="h-3 w-3" />
+                      {entry.location}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {entry.highlights && entry.highlights.length > 0 && (
+                <ul className="border-foreground/6 border-t pt-3 flex flex-col gap-2 pl-4 list-disc text-[13.5px] leading-relaxed tracking-tight text-foreground/70 sm:text-[14px] marker:text-foreground/40">
+                  {entry.highlights.map((bullet, i) => (
+                    <li key={i}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
 function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
-  const initials = entry.company.charAt(0);
+  const initials = entry.company
+    .split(" ")
+    .map((w) => w[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("");
+
   return (
     <span
       className="ring-foreground/8 inline-flex h-12 w-12 shrink-0 items-center justify-center bg-white ring-1 dark:ring-white/10"
       aria-hidden="true"
       style={{
         borderRadius: 14,
-        ...(entry.slug ? {} : { backgroundColor: entry.brand }),
+        backgroundColor: entry.brand || "#1B365D",
       }}
     >
-      {entry.slug ? (
-        <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
-          alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
-          draggable={false}
-        />
-      ) : (
-        <span className="text-[18px] font-semibold tracking-tight text-white">
-          {initials}
-        </span>
-      )}
+      <span className="text-[16px] font-bold tracking-tight text-white">
+        {initials || "K"}
+      </span>
     </span>
   );
 }
