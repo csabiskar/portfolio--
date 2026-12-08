@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   ShoppingCart,
   Store,
+  Users,
 } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
@@ -41,6 +42,20 @@ const PROJECTS: Project[] = [
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Foact Angular and Google Apps Script Web Platform",
     link: "https://foact.com",
+  },
+  {
+    id: "zolvehr",
+    icon: Users,
+    iconLabel: "ZolveHR",
+    title: "ZolveHR – Cloud HRMS & Workforce Management Platform",
+    description:
+      "Built a full-suite Human Resource Management System (HRMS) with React frontend, Node.js/Express RESTful APIs, and MySQL relational database. Streamlines employee lifecycle management, attendance & leave tracking, payroll automation, and role-based HR/employee self-service portals.",
+    meta: "Full-Stack Developer • React.js, Node.js, Express.js, MySQL",
+    imageRatio: 1024 / 768,
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+    imageAlt: "ZolveHR Human Resource Management System Platform",
+    link: "https://app.zolvehr.com/",
   },
   {
     id: "thangamm-boutique",
