@@ -30,6 +30,8 @@ export const siteConfig = {
     "Express.js",
     "MongoDB",
     "MySQL",
+    "SQL",
+    "Jira",
     "TypeScript",
     "Tailwind CSS",
     "Portfolio",
