@@ -47,10 +47,10 @@ const PROJECTS: Project[] = [
     id: "zolvehr",
     icon: Users,
     iconLabel: "ZolveHR",
-    title: "ZolveHR – Cloud HRMS & Workforce Management Platform",
+    title: "ZolveHR – HR & Payroll Management Platform (Nubiznez)",
     description:
-      "Built a full-suite Human Resource Management System (HRMS) with React frontend, Node.js/Express RESTful APIs, and MySQL relational database. Streamlines employee lifecycle management, attendance & leave tracking, payroll automation, and role-based HR/employee self-service portals.",
-    meta: "Full-Stack Developer • React.js, Node.js, Express.js, MySQL",
+      "Developing a full-stack SaaS HR & payroll platform within the Nubiznez business suite covering employee management, payroll, attendance, leave, and performance workflows. Built with React.js, Node.js, Express.js, and MySQL featuring secure RESTful APIs and a relational data model.",
+    meta: "Software Engineer • React.js, Node.js, Express.js, MySQL",
     imageRatio: 1024 / 768,
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
@@ -105,7 +105,7 @@ const PROJECTS: Project[] = [
     iconLabel: "Skillryt",
     title: "Skillryt – Learning Management & Career Skilling Platform",
     description:
-      "Built a secure role-based learning management and professional training platform for KGiSL Group featuring structured course delivery, interactive assessments, progress tracking, downloadable learning resources, and dedicated learner/admin portals.",
+      "Built a secure role-based learning management system featuring structured course delivery, interactive assessments, quizzes, progress tracking, automated certification, downloadable resources, internship/placement modules, and dedicated learner/admin portals.",
     meta: "Full-Stack Developer • MERN Stack, RBAC, RESTful APIs, JWT",
     imageRatio: 1024 / 768,
     image:

@@ -36,7 +36,7 @@ export default function AboutPage(): ReactNode {
                 My work spans designing secure <strong className="font-semibold text-foreground">RESTful APIs and Google Apps Script workflows</strong>, implementing robust <strong className="font-semibold text-foreground">JWT authentication & role-based access control (RBAC)</strong>, and engineering microservices architectures. On the frontend, I craft accessible, responsive interfaces using <strong className="font-semibold text-foreground">Angular, React, and Next.js (SSR/SSG)</strong> styled with Tailwind CSS, with laser focus on performance, SEO, and reactive state management.
               </p>
               <p>
-                As an Associate Developer at <strong className="font-semibold text-foreground">KGiSL (Micro College)</strong>, I collaborate on scalable full-stack features, optimize MongoDB queries and aggregation pipelines, and ship production applications with automated CI/CD pipelines, Docker, and modern AI development tooling.
+                Currently working as a Software Engineer at <strong className="font-semibold text-foreground">Nubiznez Pvt Ltd</strong> building <strong className="font-semibold text-foreground">ZolveHR</strong> with React.js, Node.js, Express.js, and MySQL. Previously an Associate Developer at <strong className="font-semibold text-foreground">KGiSL (Micro College)</strong>, where I shipped scalable MERN/Next.js applications, optimized MongoDB queries and aggregation pipelines, and deployed production platforms via Git-based CI/CD workflows.
               </p>
             </div>
           </div>

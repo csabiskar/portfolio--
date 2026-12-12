@@ -31,7 +31,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       "Microservices Architecture",
       "JWT Authentication",
       "Role-Based Access Control (RBAC)",
-      "Third-Party Integrations",
+      "Third-Party API Integration",
     ],
   },
   {
@@ -70,6 +70,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       "Cross-Browser Compatibility",
       "Web Accessibility (a11y)",
       "Code Reviews & Debugging",
+      "Version Control",
     ],
   },
   {

@@ -15,6 +15,18 @@ type Entry = {
 
 const ENTRIES: Entry[] = [
   {
+    company: "Nubiznez Pvt Ltd",
+    role: "Software Engineer",
+    period: "Aug 2026 – Present",
+    location: "Coimbatore, Tamil Nadu, India",
+    brand: "#0F172A",
+    highlights: [
+      "Building and maintaining ZolveHR, a SaaS HR and payroll platform within the Nubiznez business suite, using React.js, Node.js, Express.js, and MySQL.",
+      "Developing RESTful APIs, relational database schemas, and optimized SQL queries for core HR workflows.",
+      "Collaborating with the team on feature development, code reviews, and bug fixing in a product-based environment.",
+    ],
+  },
+  {
     company: "KGiSL (Micro College)",
     role: "Associate Developer",
     period: "Mar 2024 – Apr 2026",
